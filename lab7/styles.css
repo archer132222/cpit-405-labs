@@ -1,0 +1,26 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+input,
+button {
+    margin: 8px 4px;
+    padding: 8px;
+}
+
+#results {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    margin-top: 20px;
+}
+
+#results img {
+    width: 100%;
+}
