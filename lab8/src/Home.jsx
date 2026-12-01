@@ -83,12 +83,17 @@ function Home() {
       </form>
 
       {shortCode && (
-      <p>
-        Your shortened link:{' '}
-        <a target="_blank" rel="noopener noreferrer" href={`${window.location.origin}/?code=${encodeURIComponent(shortCode)}`}>
-          {`${window.location.origin}/?code=${encodeURIComponent(shortCode)}`}
-        </a>
-      </p>)}
+        <p>
+          Your shortened link:{' '}
+          <a
+            href={`${window.location.origin}${window.location.pathname}?code=${encodeURIComponent(shortCode)}#/`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {`${window.location.origin}${window.location.pathname}?code=${encodeURIComponent(shortCode)}#/`}
+          </a>
+        </p>
+      )}
 
 
     </div>
