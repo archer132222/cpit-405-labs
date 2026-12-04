@@ -1,0 +1,6 @@
+.recipe-details ol {
+  list-style-position: inside;
+  text-align: center;
+  padding: 0;
+  margin: 16px 0;
+}
