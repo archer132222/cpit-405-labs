@@ -31,7 +31,9 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: lab8/package-lock.json
+          cache-dependency-path: |
+            lab8/package-lock.json
+            lab9/package-lock.json
 
       - name: Install Lab 8 dependencies
         working-directory: lab8
@@ -41,6 +43,16 @@ jobs:
         working-directory: lab8
         run: npm run build
 
+      - name: Install Lab 9 dependencies
+        working-directory: lab9
+        run: npm ci
+
+      - name: Build Lab 9
+        working-directory: lab9
+        run: npm run build
+        env:
+          VITE_SPOONACULAR_API_KEY: ${{ secrets.VITE_SPOONACULAR_API_KEY }}
+
       - name: Assemble website
         run: |
           mkdir -p _site
@@ -48,11 +60,14 @@ jobs:
             --exclude='.git/' \
             --exclude='.github/' \
             --exclude='node_modules/' \
+            --exclude='lab9/' \
             --exclude='lab8/' \
             --exclude='_site/' \
             ./ _site/
           mkdir -p _site/lab8
           cp -a lab8/dist/. _site/lab8/
+          mkdir -p _site/lab9
+          cp -a lab9/dist/. _site/lab9/
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
